@@ -62,6 +62,6 @@ void autonomous(void) {
         
     }
     else {
-        Chassis.turnToHeading(90, 20);
+        Chassis.turnToHeading(45, 0);
     }
 }

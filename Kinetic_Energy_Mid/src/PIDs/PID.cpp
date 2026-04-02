@@ -7,15 +7,15 @@ pid::pid(double IntegralCap, double Slew, double P, double I, double D, double S
     IntegralCap = integralCap;
     Slew = slew;
     //PID gains
-    P = p;
-    I = i;
-    D = d;
+    p = P;
+    i = I;
+    d = D;
     //Feedforward gains
-    S = s;
-    A = a;
-    V = v;
+    s = S;
+    a = A;
+    v = V;
     //Filtered derivative gain
-    T = t;
+    t = T;
 };
 
 
@@ -50,6 +50,7 @@ double pid::Feedforward(double setSpeed, double error) {
     return (setSpeed * v) + (acceleration * a) + (s) * sgn(error);
 }
 
+//Max acceleration is meters per second squared and max velocity is meters per second (Not squared)
 double pid::RampUp(double setPoint, double maxAccel, double maxVel) {
     //Remaining distance to get to the destination
     profiledError = setPoint - profiledSetpoint;

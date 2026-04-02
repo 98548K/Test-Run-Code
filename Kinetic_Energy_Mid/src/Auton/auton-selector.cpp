@@ -1,7 +1,7 @@
 #include "vex.h"
 #include "Main-Tasks/robot-config.h"
 #include "Auton/auton-initialization.h"
-#include "Motion-Profiles/curvature.h"
+#include "Helpers/return-functions.h"
 #include "Main-Tasks/main.h"
 #include "Helpers/odometry.h"
 

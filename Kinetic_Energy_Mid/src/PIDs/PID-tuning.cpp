@@ -19,13 +19,13 @@ chassis Chassis = chassis(
     //Drive integral capacity percentage
     0.0,
     //Drive slew limit
-    0.0,
+    100,
     //Drive max acceleration gain
     0.0,
     //Drive max velocity gain
     0.0,
     //Turn proportional gain:
-    0.0,
+    0.1,
     //Turn integral gain:
     0.0,
     //Turn derivative gain
@@ -41,7 +41,7 @@ chassis Chassis = chassis(
     //Turn integral capacity percentage
     0.0,
     //Turn slew limit
-    0.0,
+    100,
     //Turn max acceleration gain
     0.0,
     //Turn max velocity gain

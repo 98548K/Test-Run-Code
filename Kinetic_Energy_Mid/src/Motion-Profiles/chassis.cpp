@@ -14,41 +14,41 @@ double turnTolerance = 0.0;
 //Tune gains:
 chassis::chassis(double KP, double KI, double KD, double KS, double KA, double KV, double KT, double DriveIntegralCap, double DriveSlewLimit, double KAccel, double KVel, double TurnKP, double TurnKI, double TurnKD, double TurnKS, double TurnKA, double TurnKV, double TurnKT, double TurnIntegralCap, double TurnSlewLimit, double TurnKAccel, double TurnKVel) {
     //Drive PID gains
-    KP = kP;
-    KI = kI;
-    KD = kD;
+    kP = KP;
+    kI = KI;
+    kD = KD;
     //Drive feedforward gains
-    KS = kS;
-    KA = kA;
-    KV = kV;
+    kS = KS;
+    kA = KA;
+    kV = KV;
     //Drive filtered derivative gain (Time constant)
-    KT = kT;
+    kT = KT;
     //Drive integral capacity
-    DriveIntegralCap = driveIntegralCap;
+    driveIntegralCap = DriveIntegralCap;
     //Drive slew rate
-    DriveSlewLimit = driveSlewLimit;
+    driveSlewLimit = DriveSlewLimit;
     //Max acceleration gain for drive ramp up
-    KAccel = kAccel;
+    kAccel = KAccel;
     //Max velocity gain for drive ramp up
-    KVel = kVel;
+    kVel = KVel;
     //Turn PID gains
-    TurnKP = turnKP;
-    TurnKI = turnKI;
-    TurnKD = turnKD;
+    turnKP = TurnKP;
+    turnKI = TurnKI;
+    turnKD = TurnKD;
     //Turn feedforward gains
-    TurnKS = turnKS;
-    TurnKA = turnKA;
-    TurnKV = turnKV;
+    turnKS = TurnKS;
+    turnKA = TurnKA;
+    turnKV = TurnKV;
     //Turn filtered derivative gain (Time constant)
-    TurnKT = turnKT;
+    turnKT = TurnKT;
     //Turn integral capacity
-    TurnIntegralCap = turnIntegralCap;
+    turnIntegralCap = TurnIntegralCap;
     //Turn slew rate
-    TurnSlewLimit = turnSlewLimit;
+    turnSlewLimit = TurnSlewLimit;
     //Max acceleration gain for turn ramp up
-    TurnKAccel = turnKAccel;
+    turnKAccel = TurnKAccel;
     //Max velocity gain for turn ramp up
-    TurnKVel = turnKVel;
+    turnKVel = TurnKVel;
 };
 
 pid turnPID = pid(0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -58,9 +58,9 @@ pid drivePID = pid(0, 0, 0, 0, 0, 0, 0, 0, 0);
 //Turn PID function with tolerance
 void chassis::turnToHeading(double desiredHeading, double speed, double timer) {
     turnPID.Reset();
+    //Sets the turn PID construct
+    turnPID = pid(turnIntegralCap, turnSlewLimit, turnKP, turnKI, turnKD, turnKS, turnKA, turnKV, turnKT);
     while (true) {
-        //Sets the turn PID construct
-        turnPID = pid(turnIntegralCap, turnSlewLimit, turnKP, turnKI, turnKD, turnKS, turnKA, turnKV, turnKT);
 
         //Turn error
         turnError = constrainAngle(turnPID.RampUp(desiredHeading, turnKAccel, turnKVel) - Inertial1.heading(deg));
@@ -94,13 +94,13 @@ void chassis::driveDist(double desiredDist, double speed, double timer) {
     storedHeading = Inertial1.heading(deg);
     drivePID.Reset();
     turnPID.Reset();
+    //Sets drive PID constructs
+    drivePID = pid(driveIntegralCap, driveSlewLimit, kP, kI, kD, kS, kA, kV, kT);
+
+    //Sets turn PID constructs for anti drift
+    turnPID = pid(turnIntegralCap, turnSlewLimit, turnKP, turnKI, turnKD, turnKS, turnKA, turnKV, turnKT);
     while (true) {
         resetCurrentPosition = desiredDist - (((frontTracking.position(turns)) * (wheelRad * 2) * M_PI) - storedTrackingMeasurements);
-        //Sets drive PID constructs
-        drivePID = pid(driveIntegralCap, driveSlewLimit, kP, kI, kD, kS, kA, kV, kT);
-
-        //Sets turn PID constructs for anti drift
-        turnPID = pid(turnIntegralCap, turnSlewLimit, turnKP, turnKI, turnKD, turnKS, turnKA, turnKV, turnKT);
 
         //Errors
         driveError = drivePID.RampUp(desiredDist, kAccel, kVel) - resetCurrentPosition;

@@ -63,7 +63,7 @@ void chassis::turnToHeading(double desiredHeading, double speed, double timer) {
     while (true) {
 
         //Turn error
-        turnError = constrainAngle(turnPID.RampUp(desiredHeading, turnKAccel, turnKVel) - Inertial1.heading(deg));
+        turnError = constrainAngle(turnPID.RampUp(desiredHeading, turnKAccel, turnKVel) - Inertial1.rotation(deg));
 
         //Raw speed calculation
         rawTurnOutput = turnPID.Speed(turnError, desiredHeading) + turnPID.Feedforward(speed, turnError);
@@ -104,7 +104,7 @@ void chassis::driveDist(double desiredDist, double speed, double timer) {
 
         //Errors
         driveError = drivePID.RampUp(desiredDist, kAccel, kVel) - resetCurrentPosition;
-        turnError = constrainAngle(turnPID.RampUp(storedHeading, turnKAccel, turnKVel) - Inertial1.heading(deg));
+        turnError = constrainAngle(turnPID.RampUp(storedHeading, turnKAccel, turnKVel) - Inertial1.rotation(deg));
 
         //Raw speed calculations
         rawDriveOutput = drivePID.Speed(driveError, desiredDist) + drivePID.Feedforward(speed, driveError);
